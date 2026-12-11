@@ -34,6 +34,7 @@ def build_grant_radar_site(settings: AppSettings, niches: list[NicheConfig]) -> 
     top_samples = rows[:12]
     go_count = sum(1 for r in rows if (r.get("decision") or "").upper() == "GO")
     checkout_url = settings.checkout_url or f"mailto:{settings.sender_email}?subject=Grant%20Radar%203-Day%20Free%20Trial"
+    checkout_custom_url = settings.checkout_custom_url or checkout_url
     updated_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     sample_rows_html: list[str] = []
@@ -321,7 +322,7 @@ def build_grant_radar_site(settings: AppSettings, niches: list[NicheConfig]) -> 
               <li>Delivered to up to 5 team inboxes every morning</li>
             </ul>
           </div>
-          <a class="btn" href="{html.escape(checkout_url)}">Start Custom Radar ($149/mo)</a>
+          <a class="btn" href="{html.escape(checkout_custom_url)}">Start Custom Radar ($149/mo)</a>
         </div>
       </div>
     </section>

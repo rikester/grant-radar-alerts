@@ -88,6 +88,7 @@ class AppSettings:
     sender_email: str
     subscription_price: str
     checkout_url: str
+    checkout_custom_url: str
     smtp_host: str
     smtp_port: int
     smtp_user: str
@@ -177,6 +178,7 @@ def load_settings(project_root: Path | None = None) -> AppSettings:
         sender_email=get_val("SENDER_EMAIL", "alerts@example.com"),
         subscription_price=get_val("SUBSCRIPTION_PRICE", "$99/mo"),
         checkout_url=get_val("CHECKOUT_URL", ""),
+        checkout_custom_url=get_val("CHECKOUT_CUSTOM_URL", get_val("CHECKOUT_URL", "")),
         smtp_host=get_val("SMTP_HOST", ""),
         smtp_port=smtp_port,
         smtp_user=get_val("SMTP_USER", ""),
