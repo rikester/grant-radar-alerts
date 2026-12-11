@@ -1,0 +1,19 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Secrets & local runtime state
+.env
+work/
+output/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+subscribers.json

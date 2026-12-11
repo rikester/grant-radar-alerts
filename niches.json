@@ -1,0 +1,55 @@
+{
+  "niches": [
+    {
+      "id": "cybersecurity_it",
+      "name": "Cybersecurity & IT Modernization",
+      "enabled": true,
+      "buyer_profile": "Small-to-midsize cybersecurity consultancies, managed security providers (MSSPs), cloud engineering firms, and IT modernization contractors seeking federal grants, SBIR/STTR awards, or agency contracts.",
+      "keywords": [
+        "cybersecurity",
+        "information technology modernization",
+        "network security"
+      ],
+      "min_award": 25000,
+      "max_award": 5000000,
+      "agencies": [],
+      "rows_per_keyword": 15,
+      "max_results_to_score": 8,
+      "min_fit_score": 5
+    },
+    {
+      "id": "nonprofit_education",
+      "name": "Nonprofit Workforce & STEM Education",
+      "enabled": true,
+      "buyer_profile": "501(c)(3) nonprofits, community colleges, workforce training organizations, and K-12 STEM education providers looking for capacity-building and program grants.",
+      "keywords": [
+        "STEM education",
+        "workforce development",
+        "youth literacy nonprofit"
+      ],
+      "min_award": 15000,
+      "max_award": 3000000,
+      "agencies": [],
+      "rows_per_keyword": 15,
+      "max_results_to_score": 8,
+      "min_fit_score": 5
+    },
+    {
+      "id": "clean_energy_env",
+      "name": "Clean Energy & Environmental Resilience",
+      "enabled": true,
+      "buyer_profile": "Clean-tech startups, solar/grid engineering contractors, environmental consulting firms, and municipal sustainability partners pursuing DOE, EPA, or USDA resilience funding.",
+      "keywords": [
+        "clean energy",
+        "grid resilience",
+        "environmental conservation"
+      ],
+      "min_award": 50000,
+      "max_award": 10000000,
+      "agencies": [],
+      "rows_per_keyword": 15,
+      "max_results_to_score": 8,
+      "min_fit_score": 5
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "subscribers": [
+    {
+      "name": "Sample Client Team",
+      "email": "client@example.com",
+      "niches": ["cybersecurity_it"],
+      "active": false
+    }
+  ]
+}

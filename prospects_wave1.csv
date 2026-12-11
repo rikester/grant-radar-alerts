@@ -1,0 +1,17 @@
+niche_id,company_name,contact_email,website,focus,status,notes
+cybersecurity_it,Cyber Protection Services,info@cyberprotection.com,https://cyberprotection.com,CMMC readiness / NIST 800-171 / FedRAMP MSP,new,Attach cybersecurity_it sample_pitch_*.eml
+cybersecurity_it,Secure-Centric,info@secure-centric.com,https://secure-centric.com,Cyber AB RPO / CMMC Level 1 & 2 compliance,new,Attach cybersecurity_it sample_pitch_*.eml
+cybersecurity_it,Compliant Solutions,info@compliantsp.com,https://compliantsp.com,CMMC Level 2 certified MSP for federal contractors,new,Attach cybersecurity_it sample_pitch_*.eml
+cybersecurity_it,1st Defense CMMC,info@1stDefenseCMMC.com,https://www.1stdefensecmmc.com,CMMC advisory and readiness assessments,new,Attach cybersecurity_it sample_pitch_*.eml
+cybersecurity_it,NexThreat,(contact form on site),https://nexthreat.com,8(a) / SDVOSB / HUBZone federal cyber & AI security,new,Use website contact form or SAM.gov POC lookup
+cybersecurity_it,Dobbs Defense Solutions,(contact form on site),https://thinkd2s.com,8(a) / SDVOSB / HUBZone / WOSB federal IT & cyber,new,Use website contact form or SAM.gov POC lookup
+nonprofit_education,The Grant Writing Firm,Info@GrantWritingFirm.com,https://grantwritingfirm.com,Full-service grant writing for nonprofits & orgs,new,Attach nonprofit_education sample_pitch_*.eml
+nonprofit_education,Professional Grant Writers,megan@professionalgrantwriter.org,https://professionalgrantwriter.org,Foundation & federal government grant research/writing,new,Attach nonprofit_education sample_pitch_*.eml
+nonprofit_education,Resurgens Impact Consulting,info@impactgrantwriters.com,https://impactgrantwriters.com,Grant writing & prospect research for nonprofits,new,Attach nonprofit_education sample_pitch_*.eml
+nonprofit_education,The Grant Writer Directory (Holly Rustick),team@hollyrustick.com,https://grantwritingandfunding.com,Independent freelance grant writers network,new,Great partnership / referral angle
+nonprofit_education,The Grants Boutique Consulting Firm LLC,info@thegrantsboutique.com,https://thegrantsboutique.com,Grant research & writing for community nonprofits,new,Attach nonprofit_education sample_pitch_*.eml
+nonprofit_education,NPO Grant Consulting,nporesearchteam@gmail.com,https://npogrants.com,Nonprofit funder prospect research & compliance,new,Direct research team inbox
+nonprofit_education,Harlow Nonprofit Consulting,abbey@harlownonprofitconsulting.com,https://lmagrantconsulting.com,Boutique grant proposal writing for small nonprofits,new,Attach nonprofit_education sample_pitch_*.eml
+clean_energy_env,SepiSolar Inc.,hello@sepisolar.com,https://www.sepisolar.com,Solar / storage / microgrid engineering consulting,new,Attach clean_energy_env sample_pitch_*.eml
+clean_energy_env,Clean Earth Consultants,contact@cleanearthconsultants.com,https://www.cleanearthconsultants.com,Boutique clean energy & solar consulting,new,Attach clean_energy_env sample_pitch_*.eml
+clean_energy_env,Solar Engineering Consultants (SEC),(contact form on site),https://solarengineeringconsultants.com,Renewable energy & BESS owner engineering / permitting,new,Use website contact form with 2 live DOE/EPA matches
