@@ -327,6 +327,17 @@ def build_grant_radar_site(settings: AppSettings, niches: list[NicheConfig]) -> 
       </div>
     </section>
 
+    <section class="section" style="margin-top:24px;">
+      <div style="background:#0f172a;color:#f8fafc;border-radius:14px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+        <div style="max-width:680px;">
+          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#38bdf8;margin-bottom:6px;">Free Companion Chrome Extension</div>
+          <h3 style="margin:0 0 6px;font-size:1.25rem;color:#ffffff;">BidClipper — 1-Click SAM.gov &amp; Grants.gov Bid Tracker</h3>
+          <p style="margin:0;color:#cbd5e1;font-size:0.92rem;">Save any solicitation or grant notice into a local Go/No-Go pipeline in 1 click and export CSV/Markdown.</p>
+        </div>
+        <a class="btn" href="https://chromewebstore.google.com/detail/lpccebeblpkpecefpghadfbeonapfgpf" target="_blank" rel="noopener">Add Free to Chrome &rarr;</a>
+      </div>
+    </section>
+
     <footer>
       {html.escape(settings.sender_name)} · Contact: {html.escape(settings.sender_email)} · All data sourced from official U.S. federal portals (Grants.gov &amp; SAM.gov).
     </footer>
