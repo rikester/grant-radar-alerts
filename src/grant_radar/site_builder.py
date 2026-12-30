@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import html
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -78,6 +79,14 @@ def build_grant_radar_site(settings: AppSettings, niches: list[NicheConfig]) -> 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(settings.sender_name)} — Daily Federal Grant &amp; Contract Go/No-Go Briefs</title>
   <meta name="description" content="Automated daily Grants.gov and SAM.gov opportunity radar with AI Go/No-Go scoring delivered straight to your inbox. Zero phone calls." />
+  <link rel="canonical" href="https://grant-radar.louis-gilson.workers.dev/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta property="og:title" content="{html.escape(settings.sender_name)} — Daily Federal Grant &amp; Contract Go/No-Go Briefs" />
+  <meta property="og:description" content="Automated daily Grants.gov and SAM.gov opportunity radar with AI Go/No-Go scoring delivered straight to your inbox. Zero phone calls." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grant-radar.louis-gilson.workers.dev/" />
+  <meta property="og:image" content="https://grant-radar.louis-gilson.workers.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {{
       --bg: #f8fafc;
@@ -330,16 +339,19 @@ def build_grant_radar_site(settings: AppSettings, niches: list[NicheConfig]) -> 
     <section class="section" style="margin-top:24px;">
       <div style="background:#0f172a;color:#f8fafc;border-radius:14px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
         <div style="max-width:680px;">
-          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#38bdf8;margin-bottom:6px;">Free Companion Chrome Extension</div>
+          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#38bdf8;margin-bottom:6px;">Free Companion Browser Extension (Chrome &amp; Firefox)</div>
           <h3 style="margin:0 0 6px;font-size:1.25rem;color:#ffffff;">BidClipper — 1-Click SAM.gov &amp; Grants.gov Bid Tracker</h3>
           <p style="margin:0;color:#cbd5e1;font-size:0.92rem;">Save any solicitation or grant notice into a local Go/No-Go pipeline in 1 click and export CSV/Markdown.</p>
         </div>
-        <a class="btn" href="https://chromewebstore.google.com/detail/lpccebeblpkpecefpghadfbeonapfgpf" target="_blank" rel="noopener">Add Free to Chrome &rarr;</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="https://chromewebstore.google.com/detail/lpccebeblpkpecefpghadfbeonapfgpf" target="_blank" rel="noopener">Add Free to Chrome &rarr;</a>
+          <a class="btn" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;" href="https://addons.mozilla.org/en-US/firefox/addon/bidclipper-gov-tracker/" target="_blank" rel="noopener">Add Free to Firefox &rarr;</a>
+        </div>
       </div>
     </section>
 
     <footer>
-      {html.escape(settings.sender_name)} · Contact: {html.escape(settings.sender_email)} · All data sourced from official U.S. federal portals (Grants.gov &amp; SAM.gov).
+      {html.escape(settings.sender_name)} · Contact: {html.escape(settings.sender_email)} · Independent private monitoring service — not affiliated with Grants.gov, SAM.gov, or any U.S. government agency. Informational summaries only; verify all solicitation details on official portals.
     </footer>
   </main>
 </body>
@@ -348,6 +360,19 @@ def build_grant_radar_site(settings: AppSettings, niches: list[NicheConfig]) -> 
     settings.site_dir.mkdir(parents=True, exist_ok=True)
     index_path = settings.site_dir / "index.html"
     index_path.write_text(doc, encoding="utf-8")
+    site_url = "https://grant-radar.louis-gilson.workers.dev"
+    (settings.site_dir / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    (settings.site_dir / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{site_url}/</loc></url>\n</urlset>\n',
+        encoding="utf-8",
+    )
+    for seo_asset in ("favicon.ico", "og-image.png"):
+        src_asset = settings.project_root / "static_seo" / seo_asset
+        if src_asset.is_file():
+            shutil.copy2(src_asset, settings.site_dir / seo_asset)
     docs_dir = settings.project_root / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / "index.html").write_text(doc, encoding="utf-8")

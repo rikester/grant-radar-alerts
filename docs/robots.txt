@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rikester.github.io/grant-radar-alerts/sitemap.xml
